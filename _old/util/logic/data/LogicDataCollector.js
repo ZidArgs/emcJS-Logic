@@ -1,7 +1,7 @@
 import {
     debounce, debounceCacheData
 } from "@emcjs/core/util/Debouncer.js";
-import ObservableStorage from "@emcjs/core/data/storage/observable/ObservableStorage.js";
+import BufferedStorage from "@emcjs/core/data/storage/buffered/BufferedStorage.js";
 import EventMultiTargetManager from "@emcjs/core/util/event/EventMultiTargetManager.js";
 import LogicDataStorage from "../../../data/storage/logic/LogicDataStorage.js";
 import AppStateStorageWrapper from "@emcjs/core/data/state/AppStateStorageWrapper.js";
@@ -91,8 +91,8 @@ export default class LogicDataCollector extends EventTarget {
     }
 
     registerStorage(storage, prefix = "", postfix = "", precall = null) {
-        if (!(storage instanceof ObservableStorage) && !(storage instanceof AppStateStorageWrapper)) {
-            throw new TypeError("storage must be ObservableStorage or AppStateStorageWrapper");
+        if (!(storage instanceof BufferedStorage) && !(storage instanceof AppStateStorageWrapper)) {
+            throw new TypeError("storage must be BufferedStorage or AppStateStorageWrapper");
         }
         this.#eventManager.addTarget(storage);
         this.#storageRegister.set(storage, {
@@ -104,8 +104,8 @@ export default class LogicDataCollector extends EventTarget {
     }
 
     unregisterStorage(storage) {
-        if (!(storage instanceof ObservableStorage) && !(storage instanceof AppStateStorageWrapper)) {
-            throw new TypeError("storage must be ObservableStorage or AppStateStorageWrapper");
+        if (!(storage instanceof BufferedStorage) && !(storage instanceof AppStateStorageWrapper)) {
+            throw new TypeError("storage must be BufferedStorage or AppStateStorageWrapper");
         }
         this.#eventManager.removeTarget(storage);
         this.#storageRegister.delete(storage);
