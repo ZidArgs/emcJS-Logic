@@ -1,7 +1,8 @@
 import UniqueQueue from "@emcjs/core/data/collection/UniqueQueue.js";
 import AbstractLogger from "@emcjs/core/util/log/AbstractLogger.js";
-import LogicStatement from "../compiler/statement/LogicStatement.js";
+
 import EdgeLogicCompiler from "../compiler/EdgeLogicCompiler.js";
+import LogicStatement from "../compiler/statement/LogicStatement.js";
 import NodeFactory from "../util/NodeFactory.js";
 
 export default class LogicGraph {
@@ -53,6 +54,7 @@ export default class LogicGraph {
 
     clearGraph() {
         this.#nodeFactory.reset();
+        this.#memoryOut.clear();
     }
 
     load(config) {
